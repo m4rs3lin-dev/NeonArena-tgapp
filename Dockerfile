@@ -10,7 +10,7 @@ FROM deps AS builder
 COPY . .
 ARG NEXT_PUBLIC_ENABLE_DEV_AUTH=false
 ENV NEXT_PUBLIC_ENABLE_DEV_AUTH=${NEXT_PUBLIC_ENABLE_DEV_AUTH}
-RUN npm run build
+RUN DATABASE_URL=postgresql://user:pass@localhost:5432/db npm run build
 
 # Tools stage is shared by the database bootstrap and the grammY long-polling bot.
 FROM deps AS ops
