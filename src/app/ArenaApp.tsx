@@ -146,23 +146,34 @@ export default function ArenaApp() {
     applyTheme(prefs);
   }, [applyTheme, prefs]);
 
-  useEffect(() => {
+    useEffect(() => {
     let alive = true;
     async function initialize() {
       try {
+        // Даем скрипту Telegram время загрузиться
+        for (let i = 0; i < 20; i++) {
+          if (window.Telegram?.WebApp?.initData !== undefined) break;
+          await new Promise((r) => setTimeout(r, 300));
+        }
         window.Telegram?.WebApp?.ready?.();
         window.Telegram?.WebApp?.expand?.();
+        
+        const initData = window.Telegram?.WebApp?.initData || "";
+        console.log("TG initData length:", initData.length);
+
         let sessionData: ArenaSession | null = null;
         try {
           sessionData = await requestJson<ArenaSession>("/api/session");
         } catch {
-          const initData = window.Telegram?.WebApp?.initData;
           let authBody: Record<string, unknown> | null = initData ? { initData } : null;
           if (!authBody && process.env.NEXT_PUBLIC_ENABLE_DEV_AUTH === "true") {
             const devId = new URLSearchParams(window.location.search).get("dev") || "local";
             authBody = { development: true, devId };
           }
-          if (authBody) {
+          if (!authBody) {
+            console.log("Нет initData, auth не вызван. initData:", initData.slice(0,30));
+            // Не кидаем ошибку, просто остаемся без сессии - ниже покажем подсказку
+          } else {
             await requestJson("/api/auth", { method: "POST", body: JSON.stringify(authBody) });
             sessionData = await requestJson<ArenaSession>("/api/session");
           }
