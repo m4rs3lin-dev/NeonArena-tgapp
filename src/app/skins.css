@@ -1,0 +1,17 @@
+:root[data-board="wood"] .chess-square.light { background: #d8bd91; }
+:root[data-board="wood"] .chess-square.dark { background: #77553d; }
+:root[data-board="wood"] .checkers-square.light { background: #d9c9a8; }
+:root[data-board="wood"] .checkers-square.dark { background: #66513f; }
+:root[data-board="wood"] .chess-board,
+:root[data-board="wood"] .checkers-board { border-color: rgba(231, 187, 116, .48); box-shadow: 0 12px 30px rgba(0, 0, 0, .35), 0 0 18px rgba(218, 159, 87, .12); }
+:root[data-board="glass"] .chess-square.light { background: #b4d0d3; }
+:root[data-board="glass"] .chess-square.dark { background: #4b6876; }
+:root[data-board="glass"] .checkers-square.light { background: #c9d7d6; }
+:root[data-board="glass"] .checkers-square.dark { background: #476372; }
+:root[data-board="glass"] .chess-board,
+:root[data-board="glass"] .checkers-board { border-color: rgba(var(--neon-rgb), .54); box-shadow: 0 0 29px rgba(var(--neon-rgb), .21), inset 0 0 24px rgba(245, 255, 255, .07); }
+:root[data-pieces="minimal"] .chess-piece { filter: grayscale(.65) drop-shadow(0 1px 2px rgba(0, 0, 0, .7)); }
+:root[data-pieces="minimal"] .checker-piece { border-width: 1px; box-shadow: 0 2px 3px rgba(0, 0, 0, .42); }
+:root[data-pieces="cosmic"] .white-piece { color: #f0fbff; text-shadow: 0 0 13px rgba(var(--neon-rgb), .75), 0 2px 2px rgba(4, 15, 22, .8); }
+:root[data-pieces="cosmic"] .black-piece { color: #152633; text-shadow: 0 0 11px rgba(153, 126, 255, .65), 0 1px rgba(255, 255, 255, .3); }
+:root[data-pieces="cosmic"] .checker-piece { box-shadow: 0 0 13px rgba(var(--neon-rgb), .34), 0 4px 6px rgba(0, 0, 0, .43); }
